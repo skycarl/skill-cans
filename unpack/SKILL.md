@@ -63,6 +63,16 @@ Build a table: slot, answer, evidence (file and line, or command output). Rules:
   collect it. Ask all such questions in one round, then proceed. Do not ask about
   anything with a sensible default.
 
+## 3a. Run the can's setup, if it has one
+
+A can with `has-setup: true` has a Setup section: questions only the user can
+answer, and things to create beyond the skill itself. Ask its questions in the
+same round as any unanswered slots. Do what it describes after the answers are
+in. Anything created outside this repo (a repository, a remote, a hook in
+another clone) needs the user's go-ahead first, with exactly what will be
+created. Describe scripts and scaffolding in the can's terms, then write them
+for this environment; the can holds no code to copy.
+
 ## 4. Deal with what already exists
 
 - **A skill with the same name exists.** Treat it as evidence, not as a draft to
@@ -79,8 +89,15 @@ Build a table: slot, answer, evidence (file and line, or command output). Rules:
 
 Write `.claude/skills/<name>/SKILL.md` following the conventions of the skills
 already in this repo (frontmatter fields, tone, length). If the repo has no skills
-yet, keep the frontmatter minimal, make workflow skills user-invoked, pre-approve
-no tools, and mark those choices as assumed in the report. Requirements:
+yet, keep the frontmatter minimal, pre-approve no tools, and mark those choices
+as assumed in the report. Requirements:
+
+- Invocation follows the can's `invoked-by` header: `user` means only the user
+  can start it, `model` means the agent may reach for it. A user-invoked skill
+  may call model-invoked skills, never another user-invoked one.
+- It is as short as it can be while carrying every invariant. Prefer a repo fact
+  (a command, a path, a rule) to a sentence of explanation, and call another
+  skill instead of restating it.
 
 - Every invariant from the can is present, expressed with this repo's commands,
   paths and names.

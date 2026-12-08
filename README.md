@@ -22,11 +22,14 @@ that repo.
 
 - `unpack/SKILL.md`: the user-level skill that expands a can.
 - `unpack/cans/`: one file per can.
+- `retro/SKILL.md`: the user-level skill that feeds lessons from a session back
+  into the repo's skill or the can.
 
 ## Install
 
 ```bash
 ln -s "$PWD/unpack" ~/.claude/skills/unpack
+ln -s "$PWD/retro" ~/.claude/skills/retro
 ```
 
 ## Use
@@ -35,11 +38,14 @@ In any repo:
 
 - `/unpack` lists the cans and whether each is unpacked or stale here.
 - `/unpack orchestrate` writes `.claude/skills/orchestrate/` for this repo.
+- `/retro` at the end of a session proposes what the session taught and where
+  it belongs.
 
 ## Writing a can
 
-A can has: intent, assumptions that expire (dated), invariants, slots with where
-to look, lessons to carry, anti-goals, and an acceptance check for the generated
+A can has: a header saying whether the user or the model invokes it, intent,
+assumptions that expire (dated), invariants each paired with the failure it
+prevents, slots with where to look, lessons to carry, anti-goals, and an acceptance check for the generated
 skill. It contains no text meant to be copied.
 
 When a project skill learns something general, add it to the can's lessons and
